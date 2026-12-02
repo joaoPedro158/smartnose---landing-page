@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUp, Activity } from 'lucide-react'
-
+import { ArrowRight, ArrowUp } from 'lucide-react'
+import logo from '../../../assets/logo.svg'
 const FOOTER_LINKS = [
   { label: 'O que é', href: '#o-que-e' },
   { label: 'Problema', href: '#problema' },
@@ -29,7 +29,7 @@ export default function Footer() {
               aria-label="SmartNose, voltar ao início"
             >
               <span className="hardware-footer__brand-mark" aria-hidden="true">
-                <Activity size={20} strokeWidth={2.4} />
+                <img src={logo} alt="" aria-hidden="true" className="w-[46px] h-[46px] rounded-[8px] border border-white/10 bg-white/[0.05] p-[5px] object-contain transition-all duration-300 group-hover:border-primary/30" style={{ boxShadow: '0 0 8px rgba(0,207,170,0.3)' }} />
               </span>
               <span className="hardware-footer__brand-name">
                 Smart<span>Nose</span>
