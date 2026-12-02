@@ -5,8 +5,6 @@ import goRnPresentation from '../img/goRN_apresentação.jpg'
 import goRnTeam from '../img/goRN_apresentação(1).jpg'
 import goRnBooth from '../img/gorRN_apresentação.jpg'
 import secitexPresentation from '../img/Apresentação_Secitex.jpg'
-import secitexVisit from '../img/Apresentação_Secitex(1).jpg'
-import secitexBooth from '../img/Apresentação_Secitex(2).jpg'
 import secitexTeam from '../img/Apresentação_Secitex(3).jpg'
 import secitexBanner from '../img/banner_secitex.jpg'
 import secitexGroup from '../img/equipe_Secitex.jpg'
@@ -17,7 +15,7 @@ type EventItem = {
   name: string
   description: string
   videoUrl?: string
-  photos?: Array<{ src: string; alt: string }>
+  photos?: Array<{ src: string; alt: string; objectPosition?: string }>
 }
 
 const EVENTS: EventItem[] = [
@@ -25,29 +23,27 @@ const EVENTS: EventItem[] = [
     name: 'goRN',
     description: 'Apresentação do SmartNose e troca de ideias com o público no goRN.',
     photos: [
-      { src: goRnPresentation, alt: 'Demonstração do SmartNose durante o goRN' },
-      { src: goRnTeam, alt: 'Equipe do SmartNose reunida no goRN' },
-      { src: goRnBooth, alt: 'Apresentação do projeto ao público no goRN' },
+      { src: goRnPresentation, alt: 'Demonstração do SmartNose durante o goRN', objectPosition: 'center 60%' },
+      { src: goRnTeam, alt: 'Equipe do SmartNose reunida no goRN', objectPosition: 'center 35%' },
+      { src: goRnBooth, alt: 'Apresentação do projeto ao público no goRN', objectPosition: '0% 40%' },
     ],
   },
   {
     name: 'Secitex',
     description: 'Registros da participação do projeto na Secitex.',
     photos: [
-      { src: secitexPresentation, alt: 'Equipe apresenta o SmartNose na Secitex' },
-      { src: secitexGroup, alt: 'Integrantes da equipe no estande da Secitex' },
-      { src: secitexBooth, alt: 'Apresentação do projeto no estande da Secitex' },
-      { src: secitexTeam, alt: 'Equipe do SmartNose ao lado do estande na Secitex' },
-      { src: secitexVisit, alt: 'Visitantes conhecem o projeto na Secitex' },
-      { src: secitexBanner, alt: 'Protótipo SmartNose exposto na Secitex' },
+      { src: secitexPresentation, alt: 'Equipe apresenta o SmartNose na Secitex', objectPosition: 'center 35%' },
+      { src: secitexGroup, alt: 'Integrantes da equipe no estande da Secitex', objectPosition: 'center 50%' },
+      { src: secitexTeam, alt: 'Equipe do SmartNose ao lado do estande na Secitex', objectPosition: 'center 35%' },
+      { src: secitexBanner, alt: 'Protótipo SmartNose exposto na Secitex', objectPosition: 'center 30%' },
     ],
   },
   {
     name: 'Expotec',
     description: 'Apresentação do projeto e demonstração do protótipo na Expotec.',
     photos: [
-      { src: expotecPresentation, alt: 'Equipe apresenta o SmartNose na Expotec' },
-      { src: expotecDemo, alt: 'Demonstração do SmartNose ao público na Expotec' },
+      { src: expotecPresentation, alt: 'Equipe apresenta o SmartNose na Expotec', objectPosition: 'center 60%' },
+      { src: expotecDemo, alt: 'Demonstração do SmartNose ao público na Expotec', objectPosition: 'center 60%' },
     ],
   },
   {
@@ -341,6 +337,7 @@ export default function EventosSection() {
                   key={photo.src}
                   loading="eager"
                   decoding="async"
+                  style={{ objectPosition: photo.objectPosition ?? 'center' }}
                 />
               )}
 

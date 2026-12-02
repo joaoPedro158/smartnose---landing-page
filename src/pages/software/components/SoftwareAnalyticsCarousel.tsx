@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, Maximize2, Minus, Plus, X } from 'lucide-react'
+import { useFocusTrap } from '../../../hooks/useFocusTrap'
 import heatmap from '../img/heatmap.png'
 import pairplot from '../img/paiplot.png'
 import timeSeries from '../img/serie atemporal.png'
@@ -15,6 +16,7 @@ const DESKTOP_QUERY = '(min-width: 1024px)'
 
 export default function SoftwareAnalyticsCarousel() {
   const railRef = useRef<HTMLDivElement>(null)
+  const lightboxTriggerRef = useRef<HTMLElement | null>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [isDesktop, setIsDesktop] = useState(false)
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
@@ -23,6 +25,7 @@ export default function SoftwareAnalyticsCarousel() {
   const dragStartRef = useRef<{ x: number; y: number; positionX: number; positionY: number } | null>(null)
   const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map())
   const pinchStartRef = useRef<{ distance: number; zoom: number } | null>(null)
+  const lightboxRef = useFocusTrap(expandedIndex !== null, lightboxTriggerRef)
 
   const clampPreviewPosition = useCallback((position: { x: number; y: number }, zoom: number) => {
     if (zoom <= 1) return { x: 0, y: 0 }
@@ -48,7 +51,8 @@ export default function SoftwareAnalyticsCarousel() {
     setPreviewPosition({ x: 0, y: 0 })
   }, [])
 
-  const openExpandedImage = (index: number) => {
+  const openExpandedImage = (index: number, trigger: HTMLElement) => {
+    lightboxTriggerRef.current = trigger
     setActiveIndex(index)
     setPreviewZoom(1)
     setPreviewPosition({ x: 0, y: 0 })
@@ -165,7 +169,7 @@ export default function SoftwareAnalyticsCarousel() {
                     className="software-analytics__expand"
                     type="button"
                     aria-label={`Ampliar ${item.title}`}
-                    onClick={() => openExpandedImage(index)}
+                    onClick={(event) => openExpandedImage(index, event.currentTarget)}
                   >
                     <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
                     <span className="software-analytics__expand-icon" aria-hidden="true">
@@ -188,9 +192,11 @@ export default function SoftwareAnalyticsCarousel() {
         {expandedIndex !== null && createPortal((
           <div
             className="software-analytics__lightbox"
+            ref={lightboxRef}
             role="dialog"
             aria-modal="true"
             aria-label={`Imagem ampliada: ${analytics[expandedIndex].title}`}
+            tabIndex={-1}
             onWheel={(event) => {
               event.preventDefault()
               changePreviewZoom(event.deltaY < 0 ? 0.25 : -0.25)
@@ -206,7 +212,6 @@ export default function SoftwareAnalyticsCarousel() {
               aria-label="Fechar imagem ampliada"
               onClick={closeExpandedImage}
               onPointerDown={(event) => event.stopPropagation()}
-              autoFocus
             >
               <X size={22} strokeWidth={2} />
             </button>

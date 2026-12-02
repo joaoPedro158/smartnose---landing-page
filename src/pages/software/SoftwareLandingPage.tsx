@@ -20,8 +20,8 @@ export default function SoftwareLandingPage() {
 
       <SoftwareHeroSection />
       <SoftwareHighlightsSection />
-      <SoftwareAnalyticsCarousel />
       <SoftwareAdminSection />
+      <SoftwareAnalyticsCarousel />
       <EquipeSection className="software-team" />
       <SoftwareFooter />
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { KeyRound, Maximize2, Minus, MonitorCog, Plus, Radio, X } from 'lucide-react'
+import { useFocusTrap } from '../../../hooks/useFocusTrap'
 import adminPanel from '../img/painel de controle.png'
 
 const adminFeatures = [
@@ -22,12 +23,14 @@ const adminFeatures = [
 ]
 
 export default function SoftwareAdminSection() {
+  const lightboxTriggerRef = useRef<HTMLElement | null>(null)
   const [isPreviewExpanded, setIsPreviewExpanded] = useState(false)
   const [previewZoom, setPreviewZoom] = useState(1)
   const [previewPosition, setPreviewPosition] = useState({ x: 0, y: 0 })
   const dragStartRef = useRef<{ x: number; y: number; positionX: number; positionY: number } | null>(null)
   const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map())
   const pinchStartRef = useRef<{ distance: number; zoom: number } | null>(null)
+  const lightboxRef = useFocusTrap(isPreviewExpanded, lightboxTriggerRef)
 
   const clampPreviewPosition = useCallback((position: { x: number; y: number }, zoom: number) => {
     if (zoom <= 1) return { x: 0, y: 0 }
@@ -131,7 +134,8 @@ export default function SoftwareAdminSection() {
             className="software-admin__preview-trigger"
             type="button"
             aria-label="Ampliar imagem do painel do administrador"
-            onClick={() => {
+            onClick={(event) => {
+              lightboxTriggerRef.current = event.currentTarget
               setPreviewZoom(1)
               setPreviewPosition({ x: 0, y: 0 })
               setIsPreviewExpanded(true)
@@ -154,9 +158,11 @@ export default function SoftwareAdminSection() {
         {isPreviewExpanded && createPortal((
           <div
             className="software-admin__lightbox"
+            ref={lightboxRef}
             role="dialog"
             aria-modal="true"
             aria-label="Imagem ampliada do painel do administrador"
+            tabIndex={-1}
             onWheel={(event) => {
               event.preventDefault()
               changePreviewZoom(event.deltaY < 0 ? 0.25 : -0.25)
@@ -172,7 +178,6 @@ export default function SoftwareAdminSection() {
               aria-label="Fechar imagem ampliada"
               onClick={closePreview}
               onPointerDown={(event) => event.stopPropagation()}
-              autoFocus
             >
               <X size={22} strokeWidth={2} />
             </button>

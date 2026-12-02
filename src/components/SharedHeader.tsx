@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react'
-import { Activity, ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, X } from 'lucide-react'
+import logo from '../assets/logo.svg'
 
 type HeaderPage = 'hardware' | 'software'
 
@@ -68,10 +69,8 @@ export default function SharedHeader({ page }: { page: HeaderPage }) {
     <header id="header" className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ease-in-out ${menuOpen ? 'bg-[rgba(5,8,14,0.98)] backdrop-blur-md border-b border-white/[0.08] shadow-none' : scrolled ? 'bg-[rgba(5,8,14,0.95)] backdrop-blur-md border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)]' : 'bg-transparent border-b border-transparent shadow-none backdrop-blur-none'}`}>
       <div className="w-full max-w-[1280px] mx-auto px-8 h-16 flex items-center justify-between">
         <a href={isSoftware ? '#inicio' : '#hero'} onClick={e => { e.preventDefault(); navigate(isSoftware ? '#inicio' : '#hero') }} className="flex items-center gap-3 shrink-0 group" aria-label="SmartNose, início">
-          <span className="relative flex items-center justify-center w-[46px] h-[46px] rounded-[8px] border border-white/10 transition-all duration-300 group-hover:border-primary/30 bg-white/[0.05]" style={{ boxShadow: '0 0 8px rgba(0,207,170,0.3)' }}>
-            {isSoftware ? <Activity size={26} color="#00CFAA" aria-hidden="true" /> : <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="SmartNose logo"><rect x="4" y="9" width="28" height="18" rx="4" fill="#0d1f1a" stroke="#00CFAA" strokeWidth="1.2"/><circle cx="12" cy="18" r="2.5" fill="#00CFAA"/><circle cx="18" cy="18" r="2.5" fill="#0099CC"/><circle cx="24" cy="18" r="2.5" fill="#00E5C0"/><line x1="18" y1="9" x2="18" y2="5" stroke="#00CFAA" strokeWidth="1.2"/><circle cx="18" cy="4" r="1.2" fill="#00E5C0"/><path d="M7 27 Q10 24 13 27 M4 29 Q8.5 24 13 29" stroke="#00CFAA" strokeWidth="1" fill="none"/></svg>}
-          </span>
-          <span className="flex flex-col"><span className="font-jakarta font-extrabold text-[20px] text-white leading-none tracking-[-0.5px]">SmartNose</span><span className="font-mono font-bold text-[9px] uppercase tracking-[0.9px] leading-none mt-[3px] text-[#00E5C0]">E-NOSE TECH</span></span>
+          <img src={logo} alt="" aria-hidden="true" className="w-[46px] h-[46px] rounded-[8px] border border-white/10 bg-white/[0.05] p-[5px] object-contain transition-all duration-300 group-hover:border-primary/30" style={{ boxShadow: '0 0 8px rgba(0,207,170,0.3)' }} />
+          <span className="flex flex-col"><span className="font-jakarta font-extrabold text-[20px] text-white leading-none tracking-[-0.5px]">SmartNose</span><span className="font-mono font-bold text-[9px] uppercase tracking-[0.9px] leading-none mt-[3px] text-[#00E5C0]">E-NOSE</span></span>
         </a>
         <nav id="desktop-nav" className="hidden lg:flex items-center gap-6" aria-label="Navegação principal">
           {links.map(link => {
@@ -83,7 +82,7 @@ export default function SharedHeader({ page }: { page: HeaderPage }) {
         <div className="hidden lg:flex items-center shrink-0">
           <a href={ctaHref} onClick={() => setMenuOpen(false)} className="flex items-center gap-2 px-5 py-2.5 rounded-full font-jakarta font-bold text-[12px] uppercase tracking-[0.6px] text-[#020617] transition-all duration-300 hover:scale-[1.04] hover:brightness-110" style={{ background: 'linear-gradient(90deg,#00CFAA 0%,#0099CC 100%)', boxShadow: '0 0 25px -3px rgba(0,207,170,.35)' }}>{ctaLabel}<ArrowRight size={14}/></a>
         </div>
-        <button id="btn-menu-mobile" type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(v => !v)} className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 bg-white/[0.05] text-white transition-all duration-200 hover:bg-white/10">{menuOpen ? <X size={20} className="animate-menu-icon-in"/> : <Menu size={20} className="animate-menu-icon-in"/>}</button>
+        <button id="btn-menu-mobile" type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(v => !v)} className="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg border border-white/10 bg-white/[0.05] text-white transition-all duration-200 hover:bg-white/10">{menuOpen ? <X size={20} className="animate-menu-icon-in"/> : <Menu size={20} className="animate-menu-icon-in"/>}</button>
       </div>
       <div
         id="mobile-menu"
