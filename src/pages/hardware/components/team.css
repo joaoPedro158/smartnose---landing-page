@@ -26,13 +26,6 @@
   line-height: 1.65;
 }
 
-.team-note {
-  margin: 0 0 28px;
-  color: #aeb8c7;
-  font-family: Inter, sans-serif;
-  font-size: 12px;
-  line-height: 1.5;
-}
 
 .team-category + .team-category {
   margin-top: 48px;
@@ -128,17 +121,7 @@
   content: '';
 }
 
-.team-member__portrait-mark {
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-  color: rgba(198, 239, 232, 0.62);
-  font-family: Inter, sans-serif;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
+
 
 .team-member__content {
   display: flex;
