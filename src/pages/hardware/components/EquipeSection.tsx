@@ -8,7 +8,7 @@ import './team.css'
 interface TeamMember {
   name: string
   image: string
-  position: 'Estudante' | 'Orientador'
+  position: 'Estudante' | 'Orientador' | 'Docente'
   area: string
   responsibilities: string
   links?: {
@@ -74,9 +74,12 @@ const TEAM: TeamMember[] = [
   {
     name: 'Hanniel Freitas',
     image: fotoPerfil,
-    position: 'Orientador',
+    position: 'Docente',
     area: 'Química',
-    responsibilities: 'Preparação das amostras para análise.',
+    responsibilities: 'Realização dos ensaios de fermentação e validação dos resultados obtidos pelo protótipo.',
+    links: {
+      email: 'mailto:hanniel.freitas@ifrn.edu.br',
+    },
   },
 ]
 
@@ -84,7 +87,6 @@ const CONTACTS = [
   { key: 'linkedin', name: 'LinkedIn', label: 'LinkedIn', path: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></> },
   { key: 'github', name: 'GitHub', label: 'GitHub', path: <><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></> },
   { key: 'email', name: 'E-mail', label: 'E-mail', path: <><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></> },
-  { key: 'lattes', name: 'Currículo Lattes', label: 'Lattes', path: <><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></> },
 ]
 
 function ContactIcons({ links }: { links?: TeamMember['links'] }) {
@@ -92,7 +94,7 @@ function ContactIcons({ links }: { links?: TeamMember['links'] }) {
     <ul className="team-contacts" aria-label="Canais de contato">
       {CONTACTS.map((contact) => (
         <li key={contact.name}>
-          {contact.key === 'lattes' || !links?.[contact.key as keyof NonNullable<TeamMember['links']>] ? (
+          {!links?.[contact.key as keyof NonNullable<TeamMember['links']>] ? (
             <span className="team-contact-icon" aria-label={`${contact.name}: link não informado`} title={`${contact.name}: link não informado`}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {contact.path}
@@ -147,7 +149,7 @@ function MemberCards({ members }: { members: TeamMember[] }) {
 
 export default function EquipeSection({ className = '' }: { className?: string }) {
   const students = TEAM.filter((member) => member.position === 'Estudante')
-  const mentors = TEAM.filter((member) => member.position === 'Orientador')
+  const mentors = TEAM.filter((member) => member.position !== 'Estudante')
 
   return (
     <section
