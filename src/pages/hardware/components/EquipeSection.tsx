@@ -1,7 +1,5 @@
 import fotoJoaoPedro from '../img/foto perfil_jp.jpeg'
-import fotoPerfil from '../img/foto-perfil-mock.jpg'
-import fotoPerfil2 from '../img/foto-perfil-mock2.jpg'
-import fotoPerfil3 from '../img/foto-perfil-mock3.jpg'
+import fotoPerfilVazio from '../img/perfil_vazio.jpg'
 import fotoLuana from '../img/luana.jpeg'
 import './team.css'
 
@@ -45,35 +43,35 @@ const TEAM: TeamMember[] = [
   },
   {
     name: 'João Vitor',
-    image: fotoPerfil3,
+    image: fotoPerfilVazio,
     position: 'Estudante',
     area: 'Software',
     responsibilities: 'Backend e operações de infraestrutura (DevOps).',
   },
   {
     name: 'Bruno',
-    image: fotoPerfil,
+    image: fotoPerfilVazio,
     position: 'Estudante',
     area: 'Software',
     responsibilities: 'Desenvolvimento do sistema que recebe os dados do SmartNose.',
   },
   {
     name: 'Ary Souza',
-    image: fotoPerfil2,
+    image: fotoPerfilVazio,
     position: 'Orientador',
     area: 'Engenharia elétrica',
     responsibilities: 'Orientação da montagem física e dos sistemas elétricos.',
   },
   {
     name: 'Leandro',
-    image: fotoPerfil3,
+    image: fotoPerfilVazio,
     position: 'Orientador',
     area: 'Engenharia de software',
     responsibilities: 'Arquitetura de software e modelos de análise.',
   },
   {
     name: 'Hanniel Freitas',
-    image: fotoPerfil,
+    image: fotoPerfilVazio,
     position: 'Docente',
     area: 'Química',
     responsibilities: 'Realização dos ensaios de fermentação e validação dos resultados obtidos pelo protótipo.',
@@ -92,19 +90,15 @@ const CONTACTS = [
 function ContactIcons({ links }: { links?: TeamMember['links'] }) {
   return (
     <ul className="team-contacts" aria-label="Canais de contato">
-      {CONTACTS.map((contact) => (
-        <li key={contact.name}>
-          {!links?.[contact.key as keyof NonNullable<TeamMember['links']>] ? (
-            <span className="team-contact-icon" aria-label={`${contact.name}: link não informado`} title={`${contact.name}: link não informado`}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {contact.path}
-              </svg>
-              <span className="sr-only">{contact.label}</span>
-            </span>
-          ) : (
+      {CONTACTS.map((contact) => {
+        const href = links?.[contact.key as keyof NonNullable<TeamMember['links']>]
+        if (!href) return null
+
+        return (
+          <li key={contact.name}>
             <a
               className="team-contact-icon"
-              href={links[contact.key as keyof NonNullable<TeamMember['links']>]}
+              href={href}
               target={contact.key === 'email' ? undefined : '_blank'}
               rel={contact.key === 'email' ? undefined : 'noreferrer'}
               aria-label={`Abrir ${contact.name}`}
@@ -115,9 +109,9 @@ function ContactIcons({ links }: { links?: TeamMember['links'] }) {
               </svg>
               <span className="sr-only">{contact.label}</span>
             </a>
-          )}
-        </li>
-      ))}
+          </li>
+        )
+      })}
     </ul>
   )
 }
