@@ -2,6 +2,7 @@ import fotoJoaoPedro from '../img/foto perfil_jp.jpeg'
 import fotoPerfil from '../img/foto-perfil-mock.jpg'
 import fotoPerfil2 from '../img/foto-perfil-mock2.jpg'
 import fotoPerfil3 from '../img/foto-perfil-mock3.jpg'
+import fotoLuana from '../img/luana.jpeg'
 import './team.css'
 
 interface TeamMember {
@@ -32,10 +33,15 @@ const TEAM: TeamMember[] = [
   },
   {
     name: 'Luana Gomes',
-    image: fotoPerfil2,
+    image: fotoLuana,
     position: 'Estudante',
     area: 'Hardware',
     responsibilities: 'Montagem do protótipo e programação das placas Arduino e ESP32.',
+    links: {
+      linkedin: 'https://www.linkedin.com/in/luanagomesss',
+      github: 'https://github.com/LuanaGomesss',
+      email: 'mailto:luanagomes.contato1@gmail.com',
+    },
   },
   {
     name: 'João Vitor',

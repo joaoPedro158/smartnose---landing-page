@@ -814,7 +814,7 @@
   margin: 0;
   color: #fff;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 17px;
+  font-size: clamp(14px, 1.15vw, 17px);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -848,8 +848,9 @@
   margin: 18px 0 0;
   color: #bfc9d5;
   font-family: Inter, sans-serif;
-  font-size: 13px;
+  font-size: clamp(12px, 0.9vw, 13px);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .team-member__contact {
