@@ -1,88 +1,117 @@
-import fotoPerfil from '../img/foto-perfil-mock.jpg'
-import fotoPerfil2 from '../img/foto-perfil-mock2.jpg'
-import fotoPerfil3 from '../img/foto-perfil-mock3.jpg'
+import fotoJoaoPedro from '../img/foto perfil_jp.jpeg'
+import fotoPerfilVazio from '../img/perfil_vazio.jpg'
+import fotoLuana from '../img/luana.jpeg'
 import './team.css'
 
 interface TeamMember {
   name: string
   image: string
-  position: 'Estudante' | 'Orientador'
+  position: 'Estudante' | 'Orientador' | 'Docente'
   area: string
   responsibilities: string
+  links?: {
+    linkedin?: string
+    github?: string
+    email?: string
+  }
 }
 
 const TEAM: TeamMember[] = [
   {
     name: 'João Pedro da Silva Neto',
-    image: fotoPerfil,
+    image: fotoJoaoPedro,
     position: 'Estudante',
     area: 'Hardware',
-    responsibilities: 'Montagem do protótipo e programação das placas Arduino e ESP32.',
+    responsibilities: 'Responsável pela montagem da estrutura física, pela programação dos microcontroladores e pela comunicação entre os sensores e o sistema do SmartNose.',
+    links: {
+      linkedin: 'https://www.linkedin.com/in/jo%C3%A3o-pedro58',
+      github: 'https://github.com/joaoPedro158',
+      email: 'mailto:pjpedro150@gmail.com',
+    },
   },
   {
     name: 'Luana Gomes',
-    image: fotoPerfil2,
+    image: fotoLuana,
     position: 'Estudante',
     area: 'Hardware',
     responsibilities: 'Montagem do protótipo e programação das placas Arduino e ESP32.',
+    links: {
+      linkedin: 'https://www.linkedin.com/in/luanagomesss',
+      github: 'https://github.com/LuanaGomesss',
+      email: 'mailto:luanagomes.contato1@gmail.com',
+    },
   },
   {
     name: 'João Vitor',
-    image: fotoPerfil3,
+    image: fotoPerfilVazio,
     position: 'Estudante',
     area: 'Software',
     responsibilities: 'Backend e operações de infraestrutura (DevOps).',
   },
   {
     name: 'Bruno',
-    image: fotoPerfil,
+    image: fotoPerfilVazio,
     position: 'Estudante',
     area: 'Software',
     responsibilities: 'Desenvolvimento do sistema que recebe os dados do SmartNose.',
   },
   {
     name: 'Ary Souza',
-    image: fotoPerfil2,
+    image: fotoPerfilVazio,
     position: 'Orientador',
     area: 'Engenharia elétrica',
     responsibilities: 'Orientação da montagem física e dos sistemas elétricos.',
   },
   {
     name: 'Leandro',
-    image: fotoPerfil3,
+    image: fotoPerfilVazio,
     position: 'Orientador',
     area: 'Engenharia de software',
     responsibilities: 'Arquitetura de software e modelos de análise.',
   },
   {
     name: 'Hanniel Freitas',
-    image: fotoPerfil,
-    position: 'Orientador',
+    image: fotoPerfilVazio,
+    position: 'Docente',
     area: 'Química',
-    responsibilities: 'Preparação das amostras para análise.',
+    responsibilities: 'Realização dos ensaios de fermentação e validação dos resultados obtidos pelo protótipo.',
+    links: {
+      email: 'mailto:hanniel.freitas@ifrn.edu.br',
+    },
   },
 ]
 
 const CONTACTS = [
-  { name: 'LinkedIn', label: 'LinkedIn', path: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></> },
-  { name: 'GitHub', label: 'GitHub', path: <><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></> },
-  { name: 'E-mail', label: 'E-mail', path: <><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></> },
-  { name: 'Currículo Lattes', label: 'Lattes', path: <><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></> },
+  { key: 'linkedin', name: 'LinkedIn', label: 'LinkedIn', path: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></> },
+  { key: 'github', name: 'GitHub', label: 'GitHub', path: <><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></> },
+  { key: 'email', name: 'E-mail', label: 'E-mail', path: <><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></> },
 ]
 
-function ContactIcons() {
+function ContactIcons({ links }: { links?: TeamMember['links'] }) {
   return (
     <ul className="team-contacts" aria-label="Canais de contato">
-      {CONTACTS.map((contact) => (
-        <li key={contact.name}>
-          <span className="team-contact-icon" aria-label={`${contact.name}: link não informado`} title={`${contact.name}: link não informado`}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              {contact.path}
-            </svg>
-            <span className="sr-only">{contact.label}</span>
-          </span>
-        </li>
-      ))}
+      {CONTACTS.map((contact) => {
+        const href = links?.[contact.key as keyof NonNullable<TeamMember['links']>]
+        if (!href) return null
+
+        return (
+          <li key={contact.name}>
+            <a
+              className="team-contact-icon"
+              href={href}
+              target={contact.key === 'email' ? undefined : '_blank'}
+              rel={contact.key === 'email' ? undefined : 'noreferrer'}
+              aria-label={`Abrir ${contact.name}`}
+              title={`Abrir ${contact.name}`}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {contact.path}
+              </svg>
+              <span className="sr-only">{contact.label}</span>
+            </a>
+          </li>
+        )
+      })}
     </ul>
   )
 }
@@ -94,7 +123,6 @@ function MemberCards({ members }: { members: TeamMember[] }) {
         <article className="team-member" key={member.name}>
           <div className="team-member__portrait">
             <img className="team-member__image" src={member.image} alt={`Foto de ${member.name}`} />
-            <span className="team-member__portrait-mark">SmartNose</span>
           </div>
           <div className="team-member__content">
             <div className="team-member__details">
@@ -104,7 +132,7 @@ function MemberCards({ members }: { members: TeamMember[] }) {
             </div>
             <p className="team-member__description">{member.responsibilities}</p>
             <div className="team-member__contact">
-              <ContactIcons />
+              <ContactIcons links={member.links} />
             </div>
           </div>
         </article>
@@ -115,7 +143,7 @@ function MemberCards({ members }: { members: TeamMember[] }) {
 
 export default function EquipeSection({ className = '' }: { className?: string }) {
   const students = TEAM.filter((member) => member.position === 'Estudante')
-  const mentors = TEAM.filter((member) => member.position === 'Orientador')
+  const mentors = TEAM.filter((member) => member.position !== 'Estudante')
 
   return (
     <section
@@ -129,9 +157,7 @@ export default function EquipeSection({ className = '' }: { className?: string }
           <p>Conheça quem trabalha no desenvolvimento do protótipo, do software e da pesquisa.</p>
         </header>
 
-        <p className="team-note" role="note">
-          Os ícones indicam canais disponíveis; links de perfis serão adicionados quando informados.
-        </p>
+
 
         <div className="team-category">
           <header className="team-category__heading">

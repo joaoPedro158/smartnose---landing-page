@@ -700,13 +700,7 @@
   line-height: 1.65;
 }
 
-.team-note {
-  margin: 0 0 28px;
-  color: #aeb8c7;
-  font-family: Inter, sans-serif;
-  font-size: 12px;
-  line-height: 1.5;
-}
+
 
 .team-category + .team-category {
   margin-top: 48px;
@@ -802,17 +796,7 @@
   content: '';
 }
 
-.team-member__portrait-mark {
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-  color: rgba(198, 239, 232, 0.62);
-  font-family: Inter, sans-serif;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
+
 
 .team-member__content {
   display: flex;
@@ -830,7 +814,7 @@
   margin: 0;
   color: #fff;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 17px;
+  font-size: clamp(14px, 1.15vw, 17px);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -864,8 +848,9 @@
   margin: 18px 0 0;
   color: #bfc9d5;
   font-family: Inter, sans-serif;
-  font-size: 13px;
+  font-size: clamp(12px, 0.9vw, 13px);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .team-member__contact {
